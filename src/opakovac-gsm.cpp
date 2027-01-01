@@ -1,6 +1,6 @@
 /* ***********************************
 Project name: SMS brana na opakovac
-Author: Peter Javorsky
+Author: OM7TEK
 Date: 08.09.2015
 ************************************ */
 
@@ -55,7 +55,7 @@ long prijimalKedyNaposledy = 0;
 
 #define gsmSerial Serial1
 
-char tekkovoCislo[14] = "+421948431163";
+char tekkovoCislo[14] = "";
 
 // EEPROM NASTAVENIA, nacitaju sa pri spusteni
 char PocetCisel = 0;
@@ -197,7 +197,7 @@ void PosliSMS(char* text)
 
       digitalWrite(LED_PIN, HIGH);
       String msg = String("AT+CMGS=\"" + String(CislaPrijemcov[p]) + "\"\r");
-      gsmSerial.print(msg.c_str()); //+421948431163
+      gsmSerial.print(msg.c_str()); // phone number removed
       delay(1500);
       gsmSerial.print(text);
       delay(100);
